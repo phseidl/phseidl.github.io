@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://phseidl.github.io/sitemap.xml

@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. Philipp Seidl – Machine Learning for Biosignals, Medicine, and Drug Discovery</title>
+<meta name="description" content="Dr. Philipp Seidl – Senior Lecturer and postdoctoral researcher at the Institute for Machine Learning, JKU Linz. Multimodal foundation models for clinical biosignals (EEG, ECG, arterial pressure), contrastive learning, and machine learning for drug discovery.">
+<link rel="canonical" href="https://phseidl.github.io/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:title" content="Dr. Philipp Seidl – Machine Learning for Biosignals, Medicine, and Drug Discovery">
+<meta property="og:description" content="Senior Lecturer and postdoctoral researcher at the Institute for Machine Learning, JKU Linz. Multimodal foundation models for clinical biosignals and machine learning for drug discovery.">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://phseidl.github.io/">
+<meta property="og:site_name" content="Dr. Philipp Seidl">
+<meta property="og:image" content="https://phseidl.github.io/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dr. Philipp Seidl – Senior Lecturer &amp; Postdoctoral Researcher at JKU Linz">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@phseidl">
+<meta name="twitter:title" content="Dr. Philipp Seidl – Machine Learning for Biosignals, Medicine, and Drug Discovery">
+<meta name="twitter:description" content="Senior Lecturer and postdoctoral researcher at the Institute for Machine Learning, JKU Linz.">
+<meta name="twitter:image" content="https://phseidl.github.io/img/og-card.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Philipp Seidl",
+  "honorificPrefix": "Dr.",
+  "jobTitle": "Senior Lecturer and Postdoctoral Researcher",
+  "url": "https://phseidl.github.io/",
+  "image": "https://phseidl.github.io/img/portrait.jpg",
+  "email": "mailto:seidl@ml.jku.at",
+  "affiliation": {
+    "@type": "Organization",
+    "name": "Institute for Machine Learning, Johannes Kepler University Linz",
+    "url": "https://www.jku.at/en/institute-for-machine-learning/"
+  },
+  "alumniOf": [
+    { "@type": "CollegeOrUniversity", "name": "Johannes Kepler University Linz" },
+    { "@type": "CollegeOrUniversity", "name": "University of Applied Sciences Upper Austria" }
+  ],
+  "award": [
+    "Erwin Wenzl Prize (PhD Thesis Recognition, 2025)",
+    "ICML 2026 Gold Reviewer Award",
+    "Best Paper Award, ELLIS ML4Molecules Workshop (2025)"
+  ],
+  "knowsAbout": [
+    "Machine Learning",
+    "Multimodal Foundation Models",
+    "Clinical Biosignals",
+    "Contrastive Learning",
+    "Drug Discovery",
+    "Modern Hopfield Networks",
+    "xLSTM"
+  ],
+  "sameAs": [
+    "https://scholar.google.com/citations?user=WmyltwcAAAAJ",
+    "https://github.com/phseidl",
+    "https://x.com/phseidl",
+    "https://www.jku.at/en/institute-for-machine-learning/about-us/team/dr-philipp-seidl-msc"
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}
+</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1312);--ink:light-dark(#2e1f1f,#f3eae8);--mute:light-dark(#6e5a59,#b9a6a4);--line:light-dark(#eadfdd,#3a2a29);--panel:light-dark(#f7f0ee,#241a19);--co:#80403d;--co2:light-dark(#80403d,#e3a7a1);--hot:#e8b04b}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:700}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:22px;letter-spacing:-.015em}
+a{color:var(--co2);text-underline-offset:3px;transition:color .16s ease,border-color .16s ease,background-color .16s ease,opacity .16s ease}
+.band{padding-block:clamp(40px,5.2vw,76px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin-inline:auto}
+.scroll{overflow-x:auto;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.talks :focus-visible{outline-color:#1a0d07}
+.btns a.main:focus-visible{outline-color:#fff}
+.skip{position:absolute;left:-9999px;top:0;z-index:20;background:var(--hot);color:#1a0d07;padding:10px 16px;font-weight:700;text-decoration:none;border-radius:0 0 8px 0}
+.skip:focus{left:0}
+
+/* Navigation */
+nav{position:sticky;top:0;z-index:10;background:var(--co);color:#fff;border-bottom:1px solid #ffffff1c}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);max-width:none}
+nav .brand{font-size:17px;font-weight:700;color:#fff;text-decoration:none;margin-right:auto;white-space:nowrap}
+nav .brand:hover{text-decoration:underline}
+nav .scroll{display:flex;gap:18px}
+nav .scroll a{flex:none;color:#fff;text-decoration:none;opacity:.84;padding:6px 0;white-space:nowrap;border-bottom:2px solid transparent}
+nav .scroll a:hover,nav .scroll a[aria-current=true]{opacity:1;border-bottom-color:var(--hot)}
+.theme-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:999px;border:1.5px solid #ffffff55;background:transparent;color:#fff;cursor:pointer;font-size:16px;line-height:1;transition:border-color .16s ease,background-color .16s ease}
+.theme-btn:hover{border-color:#fff;background:#ffffff14}
+@media(max-width:760px){nav .scroll{mask-image:linear-gradient(to right,transparent 0,#000 10px,#000 calc(100% - 18px),transparent 100%);padding-inline:8px 18px}}
+@media(max-width:680px){nav .brand{font-size:15px}}
+@media(max-width:500px){nav .brand{display:none}}
+
+/* Hero */
+.hero{background:var(--co);color:#fff;padding-top:clamp(28px,4vw,56px);padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.me-row{display:flex;align-items:center;gap:20px}
+.pic{width:clamp(76px,9vw,104px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;border:3px solid var(--hot);flex:none;box-shadow:0 8px 24px #1a0d0733}
+.hero h1{font-size:clamp(36px,4.6vw,56px);letter-spacing:-.015em}
+.hero .role{font-size:clamp(18px,2vw,21px);margin:14px 0 18px;color:#f5e3df}
+.hero p{max-width:60ch;color:#fbf1ef}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btns a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;text-decoration:none;color:#fff;border:1.5px solid #ffffff88}
+.btns a.main{background:var(--hot);border-color:var(--hot);color:#1a0d07}
+.btns a.main:hover{background:#f0bd5e;border-color:#f0bd5e}
+.btns a:hover{border-color:#fff;background:#ffffff12}
+.art{align-self:center}
+.art svg{display:block;width:100%;height:auto}
+.ecg{stroke-dasharray:22 78;animation:scan 2.6s linear infinite}
+@keyframes scan{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.sine{animation:wave 7s linear infinite}
+@keyframes wave{to{transform:translateX(176px)}}
+.flow{animation:flow 1.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.meridian{transform-box:fill-box;transform-origin:center;animation:meridian 9s ease-in-out infinite}
+.meridian.alt{animation-delay:-4.5s}
+@keyframes meridian{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.04)}}
+.pts circle{transform-box:fill-box;animation:drift 5s ease-in-out infinite alternate}
+.pts circle:nth-child(2n){animation-duration:6.5s;animation-direction:alternate-reverse}
+.pts circle:nth-child(3n){animation-duration:4.2s}
+@keyframes drift{to{transform:translate(7px,-6px)}}
+.attn{stroke-dasharray:3 5;animation:flow 2.8s linear infinite}
+.pa,.pb,.pc{animation:pull 3s ease-in-out infinite}
+.pb{animation-name:pullb}
+.pc{animation-name:pullc}
+@keyframes pull{50%{transform:translate(3px,2px)}}
+@keyframes pullb{50%{transform:translate(-3px,1px)}}
+@keyframes pullc{50%{transform:translate(1px,-4px)}}
+.ring{transform-box:fill-box;transform-origin:center;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stats{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:26px;padding-bottom:clamp(24px,3vw,40px)}
+.stats div{font-size:14px;color:#ecd0ca}
+.stats strong{display:block;font-variant-numeric:tabular-nums;font-size:30px;color:#fff;line-height:1.1}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{max-width:540px;margin-inline:auto;padding-bottom:20px}}
+
+/* Research & Collaborations */
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(16px,2.4vw,28px)}
+.topics article{padding-top:16px;border-top:3px solid var(--ink)}
+.topics article:first-child{border-color:var(--hot)}
+.topics h3{font-size:21px;margin-bottom:8px}
+.topics p{margin:0 0 12px;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13.5px;padding:3px 10px;border-radius:999px;background:var(--panel)}
+.collab{margin-top:clamp(28px,4vw,44px);padding-top:clamp(20px,3vw,28px);border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,3.5vw,44px)}
+.collab h3{font-size:18px;margin-bottom:10px}
+.collab ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.collab li{font-size:15px;color:var(--mute)}
+.collab li strong{color:var(--ink)}
+@media(max-width:780px){.collab{grid-template-columns:minmax(0,1fr)}}
+
+/* Highlights */
+.news{background:var(--panel)}
+.news .cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.news figure{margin:0;position:sticky;top:82px}
+.news figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+.news figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+@media(max-width:800px){.news .cols{grid-template-columns:minmax(0,1fr)}.news figure{position:static}}
+.news ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.news li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.news li:last-child{border-bottom:0}
+.news time{font-weight:600;color:var(--co2);font-variant-numeric:tabular-nums}
+@media(max-width:520px){.news li{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+/* Publications */
+.ftr-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-bottom:18px}
+.ftr{display:flex;flex-wrap:wrap;gap:8px}
+.ftr button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:background-color .16s ease,border-color .16s ease,color .16s ease}
+.ftr button:hover{border-color:var(--co2)}
+.ftr button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ftr button .cnt{opacity:.68;font-size:.88em;margin-left:4px;font-variant-numeric:tabular-nums}
+.pub-count{margin:0;font-size:14.5px;color:var(--mute)}
+.pubs{list-style:none;margin:0;padding:0}
+.pubs li{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:18px;padding:16px 0;border-top:1px solid var(--line)}
+.pubs li[hidden]{display:none}
+.pubs .y{font-size:22px;font-weight:700;color:var(--mute);line-height:1.2;font-variant-numeric:tabular-nums}
+.pubs .t{display:block;font-weight:600;font-size:17px;color:var(--ink);text-decoration:none}
+.pubs a.t:hover{text-decoration:underline;color:var(--co2)}
+.pubs .meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:6px}
+.pubs .code{display:inline-block;font-size:13.5px;font-weight:600;padding:1px 10px;border-radius:999px;border:1.5px solid var(--line);text-decoration:none;color:var(--ink)}
+.pubs .code:hover{border-color:var(--co2);color:var(--co2)}
+.pubs .n{display:inline-block;font-size:13.5px;color:var(--co2);font-weight:600}
+.pubs .a{color:var(--mute);font-size:15px;margin-top:2px}
+.pubs .v{display:inline-block;font-size:13.5px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--panel)}
+.pubs .v.top{background:var(--hot);color:#1a0d07}
+.pubs .me{color:var(--ink);font-weight:600}
+.more{margin-top:18px;color:var(--mute);font-size:15.5px}
+@media(max-width:520px){.pubs li{grid-template-columns:minmax(0,1fr);gap:2px}.pubs .y{font-size:16px}}
+
+/* Career, White Institution Logos, Awards & Service */
+.cv{background:var(--co);color:#fff}
+.cv h2,.cv h3{color:#fff}
+.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 32px}
+@media(max-width:920px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.tl{grid-template-columns:minmax(0,1fr);gap:4px}}
+.tl li{padding:12px 0 14px 22px;border-left:2px solid #ffffff50;position:relative;display:flex;flex-direction:column}
+.tl li::before{content:"";position:absolute;left:-7px;top:18px;width:12px;height:12px;border-radius:50%;background:#fff}
+.tl li.hl::before{background:var(--hot)}
+.tl .head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px;min-height:26px}
+.tl .when{font-size:14px;color:#ecd0ca;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl .logos{display:flex;align-items:center;gap:10px}
+.tl .org-logo{display:block;width:auto;height:24px;filter:brightness(0) invert(1);opacity:.88;transition:opacity .16s ease}
+.tl .org-logo.ms{height:18px}
+.tl .org-logo.mu{height:24px}
+.tl .org-logo.fh{height:24px}
+.tl li:hover .org-logo{opacity:1}
+.tl .what{font-weight:600;font-size:17px;line-height:1.25;margin-bottom:4px}
+.tl .where{color:#f3dcd7;font-size:15px}
+
+.collab-bar{margin-top:clamp(22px,3vw,32px);padding-top:16px;border-top:1px solid #ffffff24;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.collab-bar .label{font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#ecd0ca;opacity:.85;margin-right:4px}
+.collab-bar a{display:inline-flex;align-items:center;opacity:.7;text-decoration:none}
+.collab-bar a:hover{opacity:1}
+.collab-bar img{display:block;width:auto;filter:brightness(0) invert(1)}
+.collab-bar img.h-kuk{height:30px}
+.collab-bar img.h-ms{height:16px}
+.collab-bar img.h-jnj{height:15px}
+.collab-bar img.h-merck{height:14px}
+
+.service{margin-top:clamp(22px,3vw,32px);padding-top:clamp(18px,2.5vw,24px);border-top:1px solid #ffffff24;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3.5vw,44px)}
+.service h3{font-size:19px;margin-bottom:10px}
+.service ul{margin:0;padding-left:1.15em;display:grid;gap:6px;color:#f5e3df;font-size:15px}
+.service strong{color:#fff}
+@media(max-width:760px){.service{grid-template-columns:minmax(0,1fr)}}
+
+/* Teaching */
+.teach{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.teach ul{margin:0;padding-left:1.1em}
+.teach li{margin-bottom:10px}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:20px 28px;margin-top:2px;margin-bottom:16px}
+.big strong{display:block;font-size:40px;line-height:1.05;color:var(--co2);font-variant-numeric:tabular-nums}
+.big div{color:var(--mute);font-size:14.5px;line-height:1.4}
+@media(max-width:760px){.teach{grid-template-columns:minmax(0,1fr)}}
+
+/* Talks */
+.talks{background:var(--hot);color:#1a0d07}
+.talks .wrap{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,3.5vw,48px);align-items:start}
+.talks figure{margin:0;align-self:stretch}
+.talks figure img{display:block;width:100%;height:100%;max-height:460px;object-fit:cover;object-position:45% 25%;border-radius:8px;box-shadow:0 12px 30px #1a0d0726}
+@media(max-width:1000px){.talks .wrap{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}.talks figure{grid-row:span 2}}
+.talks p{max-width:60ch;margin:0 0 14px}
+.talks ul{list-style:none;margin:0;padding:0}
+.talks li{padding:12px 0;border-top:1.5px solid #1a0d0733;font-weight:600}
+.talks li span{display:block;font-weight:400;font-size:15px}
+.talks a{color:#1a0d07;font-weight:600}
+.talks a.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#1a0d07;color:#fff;font-weight:600;text-decoration:none;margin-top:6px}
+.talks a.cta:hover{background:#321a10}
+.talks .past{font-size:15px;margin-top:18px}
+.talks .videos{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.talks .videos a{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid #1a0d0755;text-decoration:none;font-size:14px}
+.talks .videos a:hover{border-color:#1a0d07;background:#1a0d0712}
+.talks .videos svg{width:11px;height:11px;fill:currentColor;flex:none}
+@media(max-width:640px){.talks .wrap{grid-template-columns:minmax(0,1fr)}.talks figure{grid-row:auto}.talks figure img{max-height:360px}}
+
+/* Contact & Footer */
+.contact{background:var(--panel)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:24px}
+.contact address{font-style:normal}
+.links{display:flex;flex-wrap:wrap;gap:10px;align-content:start}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600;background:var(--bg)}
+.links a:hover{border-color:var(--co2);color:var(--co2)}
+footer{padding:18px max(5vw,16px);font-size:14px;color:var(--mute)}
+@media(max-width:700px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+
+@media print{
+  nav,.skip,.theme-btn,.ftr,.btns,.art{display:none!important}
+  body,.band,.hero,.cv,.talks,.news,.contact{background:#fff!important;color:#111!important}
+  .hero h1,.cv h2,.cv h3,.stats strong,.tl .what,.service strong,.big strong{color:#111!important}
+  .hero .role,.hero p,.stats div,.tl .when,.tl .where,.service ul,.pubs .a,.more,.collab-bar .label,footer{color:#444!important}
+  .tl .org-logo,.collab-bar img{filter:brightness(0)!important;opacity:1!important}
+  .pubs li[hidden]{display:grid!important}
+  a{color:#111!important;text-decoration:underline}
+  .band{padding-block:16px!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<nav aria-label="Primary">
+ <div class="wrap">
+  <a class="brand" href="#top">Philipp Seidl</a>
+  <div class="scroll">
+   <a href="#research">Research</a>
+   <a href="#highlights">Highlights</a>
+   <a href="#publications">Publications</a>
+   <a href="#cv">Career</a>
+   <a href="#teaching">Teaching</a>
+   <a href="#talks">Talks</a>
+   <a href="#contact">Contact</a>
+  </div>
+  <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle color theme" title="Toggle color theme">◐</button>
+ </div>
+</nav>
+
+<header class="band hero" id="top">
+ <div class="wrap">
+  <div>
+   <div class="me-row"><img class="pic" src="img/portrait.jpg" alt="Philipp Seidl" width="104" height="104"><h1>Dr. Philipp Seidl</h1></div>
+   <div class="role">Senior Lecturer and Postdoctoral Researcher<br>Institute for Machine Learning, JKU Linz</div>
+   <p>I build multimodal foundation models for clinical biosignals – EEG, ECG, arterial pressure, wearable and olfactory sensors – together with neurologists and anesthesiologists. Building on my PhD in multimodal contrastive learning for drug discovery, I also develop methods linking molecules, biological sequences, and language.</p>
+   <div class="btns">
+    <a class="main" href="https://scholar.google.com/citations?user=WmyltwcAAAAJ">Google Scholar</a>
+    <a href="#publications">Publications</a>
+    <a href="#talks">Invite me to speak</a>
+   </div>
+   <div class="stats">
+    <div><strong data-from="1950" data-suffix="+">2,000+</strong>citations</div>
+    <div><strong data-from="0">11</strong>h-index</div>
+    <div><strong data-from="0">19</strong>papers</div>
+   </div>
+  </div>
+  <div class="art">
+   <svg viewBox="0 0 560 430" role="img" aria-labelledby="hero-svg-title">
+    <title id="hero-svg-title">Illustration: molecules, clinical biosignals, and core machine learning architectures (Modern Hopfield Networks) mapped into a shared embedding space</title>
+    <defs>
+     <radialGradient id="glow" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#b0675f"/><stop offset="1" stop-color="#80403d"/></radialGradient>
+     <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93504b"/><stop offset="1" stop-color="#6e3532"/></linearGradient>
+    </defs>
+    <!-- shared embedding sphere -->
+    <ellipse cx="300" cy="402" rx="150" ry="16" fill="#5e2d2b"/>
+    <circle cx="300" cy="250" r="140" fill="url(#glow)"/>
+    <path d="M160 250a140 140 0 0 0 280 0" fill="#6b3532" opacity=".55"/>
+    <ellipse cx="300" cy="250" rx="140" ry="44" fill="none" stroke="#f1d2cc" stroke-opacity=".45"/>
+    <ellipse class="meridian" cx="300" cy="250" rx="140" ry="140" fill="none" stroke="#f1d2cc" stroke-opacity=".25" vector-effect="non-scaling-stroke"/>
+    <ellipse class="meridian alt" cx="300" cy="250" rx="140" ry="140" fill="none" stroke="#f1d2cc" stroke-opacity=".2" vector-effect="non-scaling-stroke"/>
+    <path d="M205 160a140 140 0 0 1 120-48" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+    <!-- associative memory / attention edges inside embedding space -->
+    <g class="attn" stroke="#f6dca8" stroke-opacity=".3" stroke-width="1.3" fill="none">
+     <line x1="240" y1="230" x2="297" y2="244"/><line x1="262" y1="214" x2="297" y2="244"/>
+     <line x1="332" y1="196" x2="321" y2="248"/><line x1="378" y1="232" x2="321" y2="248"/>
+     <line x1="352" y1="300" x2="306" y2="269"/><line x1="276" y1="320" x2="306" y2="269"/>
+    </g>
+    <!-- embedding points -->
+    <g class="pts" fill="#fbeeeb">
+     <circle cx="240" cy="230" r="5"/><circle cx="262" cy="214" r="4"/><circle cx="352" cy="300" r="4"/><circle cx="378" cy="232" r="4"/>
+     <circle cx="226" cy="292" r="4"/><circle cx="332" cy="196" r="3.5"/><circle cx="276" cy="320" r="3.5"/><circle cx="392" cy="276" r="3.5"/>
+    </g>
+    <!-- mapping lines (emerging cleanly from behind the cards to each dot rim) -->
+    <path class="flow" d="M196 122C248 134 270 190 293 237" fill="none" stroke="#e8b04b" stroke-width="2.5" stroke-dasharray="6 6"/>
+    <path class="flow" d="M196 300C246 300 276 287 299 273" fill="none" stroke="#fff5ee" stroke-opacity=".85" stroke-width="2.5" stroke-dasharray="6 6"/>
+    <path class="flow" d="M428 168C404 202 362 222 328 244" fill="none" stroke="#f6dca8" stroke-width="2.5" stroke-dasharray="6 6"/>
+    <!-- matched trio pulled together (molecules, biosignals, core ML) -->
+    <circle class="pa" cx="297" cy="244" r="8" fill="#e8b04b"/>
+    <circle class="pb" cx="321" cy="248" r="8" fill="#f6dca8"/>
+    <circle class="pc" cx="306" cy="269" r="8" fill="#fff5ee"/>
+    <circle class="ring" cx="308" cy="254" r="28" fill="none" stroke="#e8b04b" stroke-width="2" stroke-dasharray="4 5"/>
+    <!-- molecule card (matched 136px height with biosignals card) -->
+    <rect x="10" y="40" width="194" height="136" rx="16" fill="#4d3333" transform="translate(6 8)"/>
+    <rect x="10" y="40" width="194" height="136" rx="16" fill="url(#card)" stroke="#d59a92" stroke-opacity=".6"/>
+    <g transform="translate(-10 -12)">
+     <g stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round">
+      <path d="M62 92l24-14 24 14v28l-24 14-24-14z"/>
+      <path d="M110 92l24-14 24 14v28l-24 14-24-14"/>
+      <path d="M70 96v20M134 84l20 12" stroke-opacity=".7"/>
+      <path d="M86 134v18M158 92l18-10"/>
+     </g>
+     <g fill="#e8b04b"><circle cx="86" cy="154" r="5.5"/></g><g fill="#f6dca8"><circle cx="178" cy="80" r="5.5"/></g>
+    </g>
+    <text x="107" y="163" text-anchor="middle" fill="#f5e3df" font-size="14.5" font-family="Instrument Sans,sans-serif" aria-hidden="true">molecules · text</text>
+    <!-- core ML card: fully-connected 3 -> 4 -> 3 -> 2 forward pass -->
+    <rect x="10" y="248" width="194" height="126" rx="16" fill="#4d3333" transform="translate(6 8)"/>
+    <rect x="10" y="248" width="194" height="126" rx="16" fill="url(#card)" stroke="#d59a92" stroke-opacity=".6"/>
+    <!-- base fully-connected dense graph (3x4 + 4x3 + 3x2 = 30 edges, variable thickness) -->
+    <g id="nnBase" stroke="#fff" stroke-opacity=".22" stroke-width="1" fill="none">
+     <line x1="32" y1="274" x2="82" y2="265"/><line x1="32" y1="274" x2="82" y2="289"/><line x1="32" y1="274" x2="82" y2="313"/><line x1="32" y1="274" x2="82" y2="337"/>
+     <line x1="32" y1="301" x2="82" y2="265"/><line x1="32" y1="301" x2="82" y2="289"/><line x1="32" y1="301" x2="82" y2="313"/><line x1="32" y1="301" x2="82" y2="337"/>
+     <line x1="32" y1="328" x2="82" y2="265"/><line x1="32" y1="328" x2="82" y2="289"/><line x1="32" y1="328" x2="82" y2="313"/><line x1="32" y1="328" x2="82" y2="337"/>
+     <line x1="82" y1="265" x2="132" y2="274"/><line x1="82" y1="265" x2="132" y2="301"/><line x1="82" y1="265" x2="132" y2="328"/>
+     <line x1="82" y1="289" x2="132" y2="274"/><line x1="82" y1="289" x2="132" y2="301"/><line x1="82" y1="289" x2="132" y2="328"/>
+     <line x1="82" y1="313" x2="132" y2="274"/><line x1="82" y1="313" x2="132" y2="301"/><line x1="82" y1="313" x2="132" y2="328"/>
+     <line x1="82" y1="337" x2="132" y2="274"/><line x1="82" y1="337" x2="132" y2="301"/><line x1="82" y1="337" x2="132" y2="328"/>
+     <line x1="132" y1="274" x2="180" y2="287"/><line x1="132" y1="274" x2="180" y2="315"/>
+     <line x1="132" y1="301" x2="180" y2="287"/><line x1="132" y1="301" x2="180" y2="315"/>
+     <line x1="132" y1="328" x2="180" y2="287"/><line x1="132" y1="328" x2="180" y2="315"/>
+    </g>
+    <g id="nnPulses"></g>
+    <g id="nnNodes">
+     <circle data-l="0" cx="32" cy="274" r="4.2" fill="#fbeeeb"/>
+     <circle data-l="0" cx="32" cy="301" r="4.6" fill="#e8b04b"/>
+     <circle data-l="0" cx="32" cy="328" r="4.3" fill="#f6dca8"/>
+     <circle data-l="1" cx="82" cy="265" r="4.1" fill="#f6dca8"/>
+     <circle data-l="1" cx="82" cy="289" r="4.8" fill="#e8b04b"/>
+     <circle data-l="1" cx="82" cy="313" r="4.7" fill="#e8b04b"/>
+     <circle data-l="1" cx="82" cy="337" r="4.0" fill="#fbeeeb"/>
+     <circle data-l="2" cx="132" cy="274" r="4.3" fill="#f6dca8"/>
+     <circle data-l="2" cx="132" cy="301" r="5.0" fill="#e8b04b"/>
+     <circle data-l="2" cx="132" cy="328" r="4.4" fill="#f6dca8"/>
+     <circle data-l="3" cx="180" cy="287" r="5.0" fill="#e8b04b"/>
+     <circle data-l="3" cx="180" cy="315" r="4.8" fill="#f6dca8"/>
+    </g>
+    <text x="107" y="361" text-anchor="middle" fill="#f5e3df" font-size="14.5" font-family="Instrument Sans,sans-serif" aria-hidden="true">core ML · Hopfield</text>
+    <!-- waveform card (matched 136px height & baseline with molecule card) -->
+    <g transform="translate(-10 26)">
+     <rect x="352" y="14" width="196" height="136" rx="16" fill="#4d3333" transform="translate(6 8)"/>
+     <rect x="352" y="14" width="196" height="136" rx="16" fill="url(#card)" stroke="#d59a92" stroke-opacity=".6"/>
+     <clipPath id="wclip"><rect x="364" y="30" width="172" height="86"/></clipPath>
+     <path d="M364 70h18l8-22 10 46 9-34 7 10h18l6-14 8 30 9-40 8 24h16l8-11 8 11h11l6-16 8 28 6-12h8" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+     <path class="ecg" pathLength="100" d="M364 70h18l8-22 10 46 9-34 7 10h18l6-14 8 30 9-40 8 24h16l8-11 8 11h11l6-16 8 28 6-12h8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+     <g clip-path="url(#wclip)"><path class="sine" d="M188.0 107.7 L189.5 105.7 L191.0 103.4 L192.5 102.9 L194.0 101.9 L195.5 99.5 L197.0 99.1 L198.5 101.9 L200.0 104.1 L201.5 103.7 L203.0 102.2 L204.5 100.9 L206.0 99.7 L207.5 100.2 L209.0 102.5 L210.5 103.3 L212.0 100.9 L213.5 99.1 L215.0 101.0 L216.5 103.3 L218.0 102.8 L219.5 100.8 L221.0 99.5 L222.5 97.3 L224.0 93.7 L225.5 91.3 L227.0 91.2 L228.5 92.4 L230.0 94.8 L231.5 98.6 L233.0 101.0 L234.5 99.6 L236.0 98.1 L237.5 100.1 L239.0 102.9 L240.5 102.5 L242.0 100.0 L243.5 98.9 L245.0 98.9 L246.5 99.3 L248.0 100.9 L249.5 102.9 L251.0 103.1 L252.5 101.8 L254.0 101.5 L255.5 101.4 L257.0 99.7 L258.5 98.7 L260.0 101.9 L261.5 106.5 L263.0 107.8 L264.5 105.9 L266.0 104.5 L267.5 104.0 L269.0 103.1 L270.5 102.0 L272.0 100.4 L273.5 96.9 L275.0 93.1 L276.5 92.7 L278.0 95.3 L279.5 96.9 L281.0 97.2 L282.5 98.9 L284.0 101.0 L285.5 100.2 L287.0 97.1 L288.5 95.8 L290.0 96.8 L291.5 98.3 L293.0 99.6 L294.5 100.4 L296.0 99.1 L297.5 96.9 L299.0 97.3 L300.5 100.1 L302.0 100.6 L303.5 98.0 L305.0 96.5 L306.5 97.9 L308.0 99.7 L309.5 101.1 L311.0 103.9 L312.5 107.4 L314.0 108.9 L315.5 108.5 L317.0 107.0 L318.5 104.0 L320.0 100.2 L321.5 99.1 L323.0 101.2 L324.5 101.7 L326.0 98.8 L327.5 96.8 L329.0 98.3 L330.5 100.6 L332.0 101.2 L333.5 101.0 L335.0 100.3 L336.5 98.4 L338.0 96.8 L339.5 97.3 L341.0 98.5 L342.5 98.4 L344.0 99.0 L345.5 100.9 L347.0 100.7 L348.5 96.4 L350.0 92.5 L351.5 92.7 L353.0 94.7 L354.5 95.7 L356.0 96.2 L357.5 97.3 L359.0 98.4 L360.5 100.5 L362.0 104.5 L363.5 107.5 L365.0 106.6 L366.5 103.9 L368.0 103.0 L369.5 102.5 L371.0 100.3 L372.5 98.8 L374.0 100.8 L375.5 103.7 L377.0 104.1 L378.5 102.7 L380.0 101.3 L381.5 100.0 L383.0 99.8 L384.5 101.7 L386.0 103.4 L387.5 101.9 L389.0 99.3 L390.5 100.0 L392.0 102.8 L393.5 103.3 L395.0 101.4 L396.5 99.9 L398.0 98.2 L399.5 94.9 L401.0 91.8 L402.5 91.1 L404.0 91.9 L405.5 93.7 L407.0 97.3 L408.5 100.6 L410.0 100.4 L411.5 98.3 L413.0 99.1 L414.5 102.2 L416.0 103.0 L417.5 100.8 L419.0 99.0 L420.5 98.9 L422.0 99.1 L423.5 100.2 L425.0 102.3 L426.5 103.3 L428.0 102.2 L429.5 101.4 L431.0 101.6 L432.5 100.4 L434.0 98.7 L435.5 100.4 L437.0 105.2 L438.5 107.9 L440.0 106.6 L441.5 104.8 L443.0 104.2 L444.5 103.5 L446.0 102.3 L447.5 101.1 L449.0 98.3 L450.5 94.2 L452.0 92.3 L453.5 94.3 L455.0 96.6 L456.5 97.1 L458.0 98.1 L459.5 100.5 L461.0 100.9 L462.5 98.1 L464.0 95.9 L465.5 96.3 L467.0 97.8 L468.5 99.1 L470.0 100.3 L471.5 99.8 L473.0 97.5 L474.5 96.7 L476.0 99.1 L477.5 100.9 L479.0 99.0 L480.5 96.7 L482.0 97.2 L483.5 99.2 L485.0 100.5 L486.5 102.7 L488.0 106.3 L489.5 108.7 L491.0 108.8 L492.5 107.6 L494.0 105.2 L495.5 101.4 L497.0 99.0 L498.5 100.4 L500.0 101.9 L501.5 99.9 L503.0 97.1 L504.5 97.5 L506.0 100.0 L507.5 101.1 L509.0 101.1 L510.5 100.7 L512.0 99.1 L513.5 97.1 L515.0 96.9 L516.5 98.2 L518.0 98.5 L519.5 98.6 L521.0 100.3 L522.5 101.3 L524.0 98.1 L525.5 93.5 L527.0 92.2 L528.5 94.1 L530.0 95.5 L531.5 96.0 L533.0 96.9 L534.5 98.0 L536.0 99.6 L537.5 103.1 L539.0 106.9 L540.5 107.3 L542.0 104.7 L543.5 103.1 L545.0 102.8 L546.5 101.1 L548.0 99.0 L549.5 99.8 L551.0 102.9 L552.5 104.2 L554.0 103.2 L555.5 101.7 L557.0 100.4 L558.5 99.6 L560.0 100.9 L561.5 103.1 L563.0 102.7 L564.5 99.9 L566.0 99.4 L567.5 102.0 L569.0 103.5 L570.5 102.1 L572.0 100.3 L573.5 98.9 L575.0 96.1 L576.5 92.6 L578.0 91.1 L579.5 91.5 L581.0 93.0 L582.5 96.0 L584.0 99.8 L585.5 100.9 L587.0 98.8 L588.5 98.3 L590.0 101.2 L591.5 103.2 L593.0 101.7 L594.5 99.4 L596.0 98.8 L597.5 99.0 L599.0 99.7 L600.5 101.6 L602.0 103.2 L603.5 102.7 L605.0 101.5 L606.5 101.6 L608.0 101.0 L609.5 99.1 L611.0 99.3 L612.5 103.6 L614.0 107.5 L615.5 107.3 L617.0 105.3 L618.5 104.3 L620.0 103.8 L621.5 102.7 L623.0 101.6 L624.5 99.5 L626.0 95.5 L627.5 92.5 L629.0 93.4 L630.5 96.1 L632.0 97.0 L633.5 97.5 L635.0 99.7 L636.5 101.2 L638.0 99.2 L639.5 96.3 L641.0 95.9 L642.5 97.3 L644.0 98.7 L645.5 100.0 L647.0 100.2 L648.5 98.3 L650.0 96.6 L651.5 98.1 L653.0 100.7 L654.5 100.0 L656.0 97.2 L657.5 96.7 L659.0 98.6 L660.5 100.1 L662.0 101.8 L663.5 105.1 L665.0 108.2 L666.5 108.9 L668.0 108.1 L669.5 106.3 L671.0 102.7 L672.5 99.4 L674.0 99.6 L675.5 101.7 L677.0 100.9 L678.5 97.8 L680.0 97.0 L681.5 99.2 L683.0 101.0 L684.5 101.1 L686.0 100.9 L687.5 99.8 L689.0 97.7 L690.5 96.7 L692.0 97.8 L693.5 98.6 L695.0 98.4 L696.5 99.6 L698.0 101.3 L699.5 99.6 L701.0 94.8 L702.5 92.1 L704.0 93.4 L705.5 95.2 L707.0 95.8 L708.5 96.5 L710.0 97.7 L711.5 98.9 L713.0 101.7 L714.5 105.8 L716.0 107.7" fill="none" stroke="#f6dca8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g>
+     <text x="450" y="137" text-anchor="middle" fill="#f5e3df" font-size="14.5" font-family="Instrument Sans,sans-serif" aria-hidden="true">biosignals · clinical data</text>
+    </g>
+    <text x="312" y="376" text-anchor="middle" fill="#fbeeeb" font-size="14.5" font-family="Instrument Sans,sans-serif" aria-hidden="true">shared embedding space</text>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<main id="main">
+<section class="band" id="research">
+ <div class="wrap">
+  <h2>Research</h2>
+  <div class="topics">
+   <article>
+    <h3>Clinical biosignals, perioperative and critical care</h3>
+    <p>Multimodal foundation models that turn monitoring data into forecasts and early warnings clinicians can inspect: seizure detection and prediction from EEG, wearables, and olfactory sensors; neuromonitoring after traumatic brain injury; and blood-pressure and risk prediction in the operating room and ICU.</p>
+    <div class="tags"><span>EEG · ECG · SpO₂</span><span>Seizure prediction</span><span>ICU monitoring</span><span>Foundation models</span></div>
+   </article>
+   <article>
+    <h3>Machine learning for drug discovery</h3>
+    <p>Activity prediction from molecules and assay descriptions in natural language, few- and zero-shot learning, retrosynthesis, and symbolically verified benchmarks testing how well chemistry LLMs actually reason.</p>
+    <div class="tags"><span>Contrastive learning</span><span>Few-shot learning</span><span>Chemistry LLMs</span><span>Retrosynthesis</span></div>
+   </article>
+   <article>
+    <h3>Sequence models and memory</h3>
+    <p>Modern Hopfield Networks, Transformers, and xLSTM as building blocks for retrieval, in-context learning, and interpretable multimodal representations across small and large cohorts.</p>
+    <div class="tags"><span>Hopfield Networks</span><span>xLSTM</span><span>Attention</span><span>Multimodal learning</span></div>
+   </article>
+  </div>
+  <div class="collab">
+   <div>
+    <h3>Projects</h3>
+    <ul>
+     <li><strong>EPILEPSIA (FFG, 2022–2024)</strong> – Wearable and olfactory seizure detection and prediction with Kepler University Hospital; ML lead at IML (yielding NeuroNTP, federated few-shot seizure detection, and wearable olfactory sensing studies).</li>
+     <li><strong>MC3 (FFG, 2020–2023)</strong> – Perioperative, emergency triage, and ICU clinical risk modeling with KUK Anesthesiology (4 clinical journal papers).</li>
+     <li><strong>MaDeSMArt (2020–2021)</strong> – Few- and zero-shot reaction template prediction for synthesis planning with Janssen Pharmaceutica (MHNreact).</li>
+    </ul>
+   </div>
+   <div>
+    <h3>Clinical &amp; research partners</h3>
+    <ul>
+     <li><strong>Kepler University Hospital (KUK)</strong> – Clinic for Anesthesiology and Operative Intensive Care Medicine, Department of Neurology, and Department of Pediatrics.</li>
+     <li><strong>Academic &amp; clinical institutes</strong> – Medical University of Innsbruck, JKU Institute of Business Informatics, and JKU Institute of Pervasive Computing.</li>
+     <li><strong>Industry &amp; labs</strong> – Microsoft Research Cambridge (AI4Science), Janssen Pharmaceutica, Merck, RISC Software, and FiveSquare.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band news" id="highlights">
+ <div class="wrap">
+  <h2>Highlights</h2>
+  <div class="cols">
+   <ul id="highlightsList">
+    <li><time datetime="2026">2026</time><span><a href="https://openreview.net/forum?id=seM8LkgKy6">NeuroNTP</a>, our multimodal foundation model for epilepsy, presented at <strong>NeurIPS 2026</strong> – my first NeurIPS paper as last author (<a href="https://github.com/ml-jku/NeuroNTP">code &amp; weights</a>).</span></li>
+    <li><time datetime="2026">2026</time><span>Took over the lecture <em>Biological Sequence Analysis</em> at JKU Linz (375 students).</span></li>
+    <li><time datetime="2026">2026</time><span>Lecturer and panelist at the EC2U Summer School “AI in Health and Medical Technology”.</span></li>
+    <li><time datetime="2026">2026</time><span>Received the <strong>ICML 2026 Gold Reviewer Award</strong>.</span></li>
+    <li><time datetime="2025">2025</time><span><a href="https://doi.org/10.1097/EJA.0000000000002238">Mean arterial pressure prediction study</a> published in the <em>European Journal of Anaesthesiology</em>.</span></li>
+    <li><time datetime="2025">2025</time><span>Awarded the <strong>Erwin Wenzl Prize</strong> for PhD thesis recognition, and <strong>Best Paper Award</strong> for <a href="https://arxiv.org/abs/2411.04165">Bio-xLSTM</a> at the ELLIS ML4Molecules Workshop.</span></li>
+   </ul>
+   <figure>
+    <img src="img/poster.jpg" alt="Philipp Seidl presenting the CLAMP poster at ICML Hawaii" loading="lazy" width="720" height="541">
+    <figcaption>Presenting CLAMP at ICML Hawaii</figcaption>
+   </figure>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="publications">
+ <div class="wrap">
+  <h2>Selected publications</h2>
+  <div class="ftr-row">
+   <div class="ftr" role="group" aria-label="Filter publications by topic">
+    <button type="button" data-f="all" aria-pressed="true">All <span class="cnt">(13)</span></button>
+    <button type="button" data-f="med" aria-pressed="false">Medicine &amp; biosignals <span class="cnt">(6)</span></button>
+    <button type="button" data-f="drug" aria-pressed="false">Drug discovery <span class="cnt">(6)</span></button>
+    <button type="button" data-f="meth" aria-pressed="false">Methods <span class="cnt">(8)</span></button>
+   </div>
+   <p class="pub-count" id="pubCount" aria-live="polite">Showing all 13 selected publications</p>
+  </div>
+  <ul class="pubs" id="pubList">
+   <li data-tags="med meth">
+    <div class="y">2026</div>
+    <div>
+     <a class="t" href="https://openreview.net/forum?id=seM8LkgKy6">NeuroNTP – A generalizable multimodal foundation model for epilepsy</a>
+     <div class="a">J. Kovács, A. Hauser, G. Gröppel, W. Narzt, <span class="me">P. Seidl</span></div>
+     <div class="meta">
+      <span class="v top">NeurIPS</span>
+      <span class="n">last author</span>
+      <a class="code" href="https://github.com/ml-jku/NeuroNTP">Code &amp; Weights</a>
+     </div>
+    </div>
+   </li>
+   <li data-tags="drug meth">
+    <div class="y">2026</div>
+    <div>
+     <a class="t" href="https://arxiv.org/abs/2601.15279">MolecularIQ: Characterizing chemical reasoning capabilities through symbolic verification on molecular graphs</a>
+     <div class="a">C. Bartmann, J. Schimunek, M. Ielanskyi, <span class="me">P. Seidl</span>, G. Klambauer, S. Luukkonen, et al.</div>
+     <div class="meta">
+      <span class="v">arXiv</span>
+      <a class="code" href="https://github.com/ml-jku/moleculariq">Code</a>
+      <a class="code" href="https://huggingface.co/spaces/ml-jku/molecularIQ_leaderboard">Leaderboard</a>
+     </div>
+    </div>
+   </li>
+   <li data-tags="med">
+    <div class="y">2025</div>
+    <div>
+     <a class="t" href="https://doi.org/10.1097/EJA.0000000000002238">Mean arterial pressure is all you need in a machine learning model for mean arterial pressure prediction</a>
+     <div class="a">T. Tschoellitsch, S. Kaltenleithner, A. Maletzky, P. Moser, <span class="me">P. Seidl</span>, C. Böck, et al.</div>
+     <div class="meta">
+      <span class="v">European Journal of Anaesthesiology</span>
+     </div>
+    </div>
+   </li>
+   <li data-tags="med meth">
+    <div class="y">2025</div>
+    <div>
+     <a class="t" href="https://arxiv.org/abs/2512.13717">Federated few-shot learning for epileptic seizure detection under privacy constraints</a>
+     <div class="a">E. Sysoykova, B. Anzengruber-Tanase, M. Haslgrübler, <span class="me">P. Seidl</span>, A. Ferscha</div>
+     <div class="meta">
+      <span class="v">arXiv</span>
+     </div>
+    </div>
+   </li>
+   <li data-tags="drug meth">
+    <div class="y">2025</div>
+    <div>
+     <a class="t" href="https://arxiv.org/abs/2411.04165">Bio-xLSTM: Generative modeling, representation and in-context learning of biological and chemical sequences</a>
+     <div class="a">N. Schmidinger, L. Schneckenreiter, <span class="me">P. Seidl</span>, J. Schimunek, P.-J. Hoedt, J. Brandstetter, A. Mayr, S. Luukkonen, S. Hochreiter, G. Klambauer</div>
+     <div class="meta">
+      <span class="v top">ICLR</span>
+      <span class="n">Best Paper Award, ELLIS ML4Molecules Workshop</span>
+      <a class="code" href="https://github.com/ml-jku/DNA-xLSTM">DNA</a>
+      <a class="code" href="https://github.com/ml-jku/Prot-xLSTM">Prot</a>
+      <a class="code" href="https://github.com/ml-jku/Chem-xLSTM">Chem</a>
+     </div>
+    </div>
+   </li>
+   <li data-tags="drug">
+    <div class="y">2025</div>
+    <div>
+     <a class="t" href="https://doi.org/10.1039/D4FD00093E">Re-evaluating retrosynthesis algorithms with Syntheseus</a>
+     <div class="a">K. Maziarz, A. Tripp, G. Liu, M. Stanley, S. Xie, P. Gaiński, <span class="me">P. Seidl</span>, M. Segler</div>
+     <div class="meta">
+      <span class="v">Faraday Discussions</span>
+      <a class="code" href="https://github.com/microsoft/syntheseus">Code</a>
+     </div>
+    </div>
+   </li>
+   <li data-tags="med">
+    <div class="y">2024</div>
+    <div>
+     <a class="t" href="https://doi.org/10.1016/j.jclinane.2024.111654">Machine learning prediction of unexpected readmission or death after discharge from intensive care: A retrospective cohort study</a>
+     <div class="a">T. Tschoellitsch, A. Maletzky, P. Moser, <span class="me">P. Seidl</span>, C. Böck, T. Tomic Mahečić, et al.</div>
+     <div class="meta">
+      <span class="v">Journal of Clinical Anesthesia</span>
+     </div>
+    </div>
+   </li>
+   <li data-tags="med">
+    <div class="y">2024</div>
+    <div>
+     <a class="t" href="https://doi.org/10.1213/ANE.0000000000006720">Potential predictors for deterioration of renal function after transfusion</a>
+     <div class="a">T. Tschoellitsch, P. Moser, A. Maletzky, <span class="me">P. Seidl</span>, C. Böck, T. Roland, et al.</div>
+     <div class="meta">
+      <span class="v">Anesthesia &amp; Analgesia</span>
+     </div>
+    </div>
+   </li>
+   <li data-tags="drug meth">
+    <div class="y">2023</div>
+    <div>
+     <a class="t" href="https://arxiv.org/abs/2303.03363">Enhancing activity prediction models in drug discovery with the ability to understand human language</a>
+     <div class="a"><span class="me">P. Seidl</span>, A. Vall, S. Hochreiter, G. Klambauer</div>
+     <div class="meta">
+      <span class="v top">ICML</span>
+      <span class="n">first author · CLAMP</span>
+      <a class="code" href="https://github.com/ml-jku/clamp">Code</a>
+     </div>
+    </div>
+   </li>
+   <li data-tags="drug meth">
+    <div class="y">2023</div>
+    <div>
+     <a class="t" href="https://arxiv.org/abs/2305.09481">Context-enriched molecule representations improve few-shot drug discovery</a>
+     <div class="a">J. Schimunek, <span class="me">P. Seidl</span>, L. Friedrich, D. Kuhn, F. Rippmann, S. Hochreiter, G. Klambauer</div>
+     <div class="meta">
+      <span class="v top">ICLR</span>
+      <span class="n">MHNfs</span>
+      <a class="code" href="https://github.com/ml-jku/MHNfs">Code</a>
+     </div>
+    </div>
+   </li>
+   <li data-tags="med">
+    <div class="y">2023</div>
+    <div>
+     <a class="t" href="https://doi.org/10.1097/MEJ.0000000000001068">Using emergency department triage for machine learning-based admission and mortality prediction</a>
+     <div class="a">T. Tschoellitsch, <span class="me">P. Seidl</span>, C. Böck, A. Maletzky, P. Moser, et al.</div>
+     <div class="meta">
+      <span class="v">European Journal of Emergency Medicine</span>
+     </div>
+    </div>
+   </li>
+   <li data-tags="drug meth">
+    <div class="y">2022</div>
+    <div>
+     <a class="t" href="https://doi.org/10.1021/acs.jcim.1c01065">Improving few- and zero-shot reaction template prediction using Modern Hopfield Networks</a>
+     <div class="a"><span class="me">P. Seidl</span>, P. Renz, N. Dyubankova, P. Neves, J. Verhoeven, J. Wegner, M. Segler, S. Hochreiter, G. Klambauer</div>
+     <div class="meta">
+      <span class="v">Journal of Chemical Information and Modeling</span>
+      <span class="n">first author · integrated in Microsoft's Syntheseus</span>
+      <a class="code" href="https://github.com/ml-jku/mhn-react">Code</a>
+     </div>
+    </div>
+   </li>
+   <li data-tags="meth">
+    <div class="y">2021</div>
+    <div>
+     <a class="t" href="https://arxiv.org/abs/2008.02217">Hopfield networks is all you need</a>
+     <div class="a">H. Ramsauer, B. Schäfl, J. Lehner, <span class="me">P. Seidl</span>, et al.</div>
+     <div class="meta">
+      <span class="v top">ICLR</span>
+      <span class="n">1,350+ citations</span>
+      <a class="code" href="https://github.com/ml-jku/hopfield-layers">Code</a>
+     </div>
+    </div>
+   </li>
+  </ul>
+  <p class="more">Also includes workshop and ongoing work such as <em>CHEMSETS: How Capable Are Chemistry LLMs?</em> (NeurIPS 2025 AI for Science Workshop) and wearable olfactory seizure prediction. Full list on <a href="https://scholar.google.com/citations?user=WmyltwcAAAAJ">Google Scholar</a> · code on <a href="https://github.com/phseidl">GitHub</a> and <a href="https://github.com/ml-jku">github.com/ml-jku</a>.</p>
+ </div>
+</section>
+
+<section class="band cv" id="cv">
+ <div class="wrap">
+  <h2>Career</h2>
+  <ul class="tl" id="cvList">
+   <li class="hl">
+    <div class="head">
+     <div class="when">since 2024</div>
+     <div class="logos"><img class="org-logo" src="img/logos/jku.svg" alt="JKU Linz" loading="lazy"></div>
+    </div>
+    <div class="what">Senior Lecturer and Postdoctoral Researcher</div>
+    <div class="where">Institute for Machine Learning, JKU Linz · independent research line on multimodal foundation models for clinical biosignals</div>
+   </li>
+   <li class="hl">
+    <div class="head">
+     <div class="when">2019–2024</div>
+     <div class="logos"><img class="org-logo" src="img/logos/jku.svg" alt="JKU Linz" loading="lazy"></div>
+    </div>
+    <div class="what">Research scientist</div>
+    <div class="where">Institute for Machine Learning, JKU Linz · led machine learning work packages in FFG projects EPILEPSIA and MC3</div>
+   </li>
+   <li>
+    <div class="head">
+     <div class="when">2023</div>
+     <div class="logos"><img class="org-logo ms" src="img/logos/microsoft.svg" alt="Microsoft Research" loading="lazy"></div>
+    </div>
+    <div class="what">Research intern</div>
+    <div class="where">AI4Science, Microsoft Research, Cambridge (UK) · reinforcement learning for synthesis planning; co-developed Syntheseus</div>
+   </li>
+   <li>
+    <div class="head">
+     <div class="when">2020–2024</div>
+     <div class="logos"><img class="org-logo" src="img/logos/jku.svg" alt="JKU Linz" loading="lazy"></div>
+    </div>
+    <div class="what">PhD (Dr. rer. nat.) in AI &amp; Bioinformatics</div>
+    <div class="where">JKU Linz · Multimodal Contrastive Learning for Drug Discovery · advisors G. Klambauer and S. Hochreiter</div>
+   </li>
+   <li>
+    <div class="head">
+     <div class="when">2016–2017</div>
+     <div class="logos"><img class="org-logo mu" src="img/logos/marquette.png" alt="Marquette University" loading="lazy"></div>
+    </div>
+    <div class="what">Research intern</div>
+    <div class="where">Biomedical Engineering, Marquette University (USA) · EEG/EMG pilot study on cortical fatigue in stroke patients</div>
+   </li>
+   <li>
+    <div class="head">
+     <div class="when">2013–2019</div>
+     <div class="logos">
+      <img class="org-logo" src="img/logos/jku.svg" alt="JKU Linz" loading="lazy">
+      <img class="org-logo fh" src="img/logos/fhooe.svg" alt="FH Upper Austria" loading="lazy">
+     </div>
+    </div>
+    <div class="what">Studies</div>
+    <div class="where">MSc Bioinformatics (JKU Linz) · BSc Medical Engineering (FH Upper Austria) · BSc Information Systems (JKU Linz)</div>
+   </li>
+  </ul>
+
+  <div class="collab-bar">
+   <span class="label">Collaborations</span>
+   <a href="https://www.kepleruniklinikum.at/" title="Kepler University Hospital Linz"><img class="h-kuk" src="img/logos/kuk.png" alt="Kepler University Hospital" loading="lazy"></a>
+   <a href="https://www.microsoft.com/en-us/research/lab/ai-for-science/" title="Microsoft Research AI4Science"><img class="h-ms" src="img/logos/microsoft.svg" alt="Microsoft Research" loading="lazy"></a>
+   <a href="https://www.jnj.com/" title="Janssen Pharmaceutica / Johnson &amp; Johnson"><img class="h-jnj" src="img/logos/jnj.svg" alt="Johnson &amp; Johnson (Janssen)" loading="lazy"></a>
+   <a href="https://www.merckgroup.com/" title="Merck KGaA"><img class="h-merck" src="img/logos/merck.svg" alt="Merck KGaA" loading="lazy"></a>
+  </div>
+
+  <div class="service">
+   <div>
+    <h3>Awards &amp; scholarships</h3>
+    <ul>
+     <li><strong>Erwin Wenzl Prize (2025)</strong> – PhD thesis recognition</li>
+     <li><strong>ICML Gold Reviewer Award (2026)</strong></li>
+     <li><strong>Best Paper Award (2025)</strong> – ELLIS ML4Molecules Workshop (<em>Bio-xLSTM</em>)</li>
+     <li><strong>JKU Merit Scholarship</strong> &amp; <strong>Marshall Plan Scholarship</strong></li>
+    </ul>
+   </div>
+   <div>
+    <h3>Academic service</h3>
+    <ul>
+     <li><strong>Journal reviewer</strong> – <em>Nature Communications</em>, <em>Journal of Chemical Information and Modeling</em></li>
+     <li><strong>Conference reviewer</strong> – NeurIPS, ICML (Gold Reviewer 2026), ELLIS ML4Molecules Workshop</li>
+     <li><strong>Co-organizer</strong> – <em>Lecture Series Artificial Intelligence</em> at JKU (2020–2024, up to 430 students/semester)</li>
+     <li><strong>Organizer</strong> – Journal Club <em>AI in Life Sciences and Drug Discovery</em> (2021–2023)</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="teaching">
+ <div class="wrap">
+  <h2>Teaching and supervision</h2>
+  <div class="teach">
+   <ul>
+    <li>Course leader, lecture <em>Biological Sequence Analysis</em> at JKU Linz (375 students)</li>
+    <li>Course leader for exercise &amp; practical courses in the JKU AI program since 2024: <em>LSTM &amp; Transformers</em>, <em>Deep Learning: Architectures &amp; Generative Techniques</em>, <em>Machine Learning: Unsupervised Techniques</em>, <em>AI in Life Sciences</em>, and <em>Practical Work in AI (Master)</em></li>
+    <li>Guest lecturer in JKU's interdisciplinary <em>AI in Medicine</em> course and examiner on master's examination committees</li>
+   </ul>
+   <div>
+    <div class="big">
+     <div><strong>13</strong>completed master's theses supervised (12 co-supervised)</div>
+     <div><strong>~11</strong>master's theses currently ongoing</div>
+    </div>
+    <p>Open topics for master's theses in machine learning for biosignals and medicine – students from AI, bioinformatics, and medical engineering are welcome to <a href="#contact">get in touch</a>.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band talks" id="talks">
+ <div class="wrap">
+  <figure><img src="img/talk.jpg" alt="Philipp Seidl giving a talk on stage" loading="lazy" width="1000" height="1038"></figure>
+  <div>
+   <h2>Available for talks</h2>
+   <p>I am happy to give talks, keynotes, and guest lectures – at universities, hospitals, companies, and public events, in English or German, on site or online.</p>
+   <a class="cta" href="#contact">Get in touch</a>
+   <p class="past">Selected past talks: EC2U Summer School “AI in Health and Medical Technology” · L2M3@CECAM-EPFL (Lausanne) · keynote at Cancer Academy, Ordensklinikum Linz · DataFest Yerevan · IBM Research Accelerated Discovery · Mila / Valence Discovery M2D2.</p>
+   <div class="videos">
+    <a href="https://youtu.be/Zl-_ICEK3Vw"><svg viewBox="0 0 12 12" aria-hidden="true"><polygon points="2,1 11,6 2,11"/></svg>DataFest Yerevan</a>
+    <a href="https://youtu.be/xv3blKfpPww"><svg viewBox="0 0 12 12" aria-hidden="true"><polygon points="2,1 11,6 2,11"/></svg>Mila / M2D2 Talk</a>
+   </div>
+  </div>
+  <ul>
+   <li>AI in medicine – from monitoring data to clinical decisions<span>Foundation models for ICU, operating-room, and neurology data, and what it takes to evaluate them with clinicians.</span></li>
+   <li>Machine learning for drug discovery<span>Contrastive learning of molecules and text, few-shot activity prediction, retrosynthesis.</span></li>
+   <li>Modern Hopfield Networks, Transformers, and xLSTM<span>How memory and attention work in today’s models – for technical or general audiences.</span></li>
+   <li>Large language models in science<span>What scientific LLMs can and cannot do yet.</span></li>
+  </ul>
+ </div>
+</section>
+
+<section class="band contact" id="contact">
+ <div class="wrap">
+  <div>
+   <h2>Contact</h2>
+   <address>Institute for Machine Learning<br>Johannes Kepler University Linz<br>Altenberger Straße 69, 4040 Linz, Austria</address>
+  </div>
+  <div class="links">
+   <a href="mailto:seidl@ml.jku.at">seidl@ml.jku.at</a>
+   <a href="https://scholar.google.com/citations?user=WmyltwcAAAAJ">Google Scholar</a>
+   <a href="https://github.com/phseidl">GitHub</a>
+   <a href="https://www.jku.at/en/institute-for-machine-learning/about-us/team/dr-philipp-seidl-msc">JKU Profile</a>
+   <a href="https://x.com/phseidl">X</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap">© 2026 Philipp Seidl · Citation figures from Google Scholar</div></footer>
+
+<script>
+{
+const root=document.documentElement;
+const themeBtn=document.getElementById("themeBtn");
+const getMode=()=>{
+  if(root.dataset.theme)return root.dataset.theme;
+  return matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+};
+const syncThemeBtn=()=>{
+  const dark=getMode()==="dark";
+  themeBtn.textContent=dark?"☀":"☾";
+  themeBtn.setAttribute("aria-label",dark?"Switch to light theme":"Switch to dark theme");
+  themeBtn.title=dark?"Switch to light theme":"Switch to dark theme";
+};
+syncThemeBtn();
+themeBtn.addEventListener("click",()=>{
+  const next=getMode()==="dark"?"light":"dark";
+  root.dataset.theme=next;
+  try{localStorage.setItem("theme",next);}catch(e){}
+  syncThemeBtn();
+});
+
+const still=(()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}})();
+if(!still){
+  const els=[...document.querySelectorAll(".stats strong[data-from]")].map(el=>({
+    el,
+    from:+el.dataset.from,
+    to:+el.textContent.replace(/\D/g,""),
+    suffix:el.dataset.suffix||""
+  }));
+  const t0=performance.now(),dur=1800,fmt=n=>n.toLocaleString("en-US");
+  els.forEach(o=>o.el.textContent=fmt(o.from)+o.suffix);
+  const tick=now=>{
+    const k=Math.min(1,(now-t0)/dur),e=1-(1-k)**4;
+    els.forEach(o=>o.el.textContent=fmt(Math.round(o.from+(o.to-o.from)*e))+o.suffix);
+    if(k<1)requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+
+  const pulseG=document.getElementById("nnPulses");
+  if(pulseG){
+    const ns="http://www.w3.org/2000/svg";
+    const layers=[
+      [[32,274],[32,301],[32,328]],
+      [[82,265],[82,289],[82,313],[82,337]],
+      [[132,274],[132,301],[132,328]],
+      [[180,287],[180,315]]
+    ];
+    const weights=[
+      [.18,.52,.95,.10, .88,.14,.40,.92, .12,.96,.22,.48],
+      [.20,.44,.90, .94,.38,.12, .50,.86,.18, .10,.95,.46],
+      [.24,.96, .92,.18, .88,.52]
+    ];
+    const inputs=[
+      [1.0,.35,.75],
+      [.30,1.0,.45],
+      [.65,.38,1.0]
+    ];
+    const forward=x=>{
+      const acts=[x];
+      for(let l=0;l<3;l++){
+        const prev=acts[l],nNext=layers[l+1].length,next=Array(nNext).fill(0);
+        let wi=0;
+        for(let i=0;i<prev.length;i++)for(let j=0;j<nNext;j++)next[j]+=prev[i]*weights[l][wi++];
+        const mx=Math.max(...next)||1;
+        acts.push(next.map(v=>0.2+0.8*(v/mx)));
+      }
+      return acts;
+    };
+    const passActs=inputs.map(forward);
+    const baseLines=[...document.querySelectorAll("#nnBase line")];
+    let bi=0;
+    const edges=[];
+    for(let l=0;l<3;l++){
+      let wi=0;
+      for(let i=0;i<layers[l].length;i++){
+        const [x1,y1]=layers[l][i];
+        for(let j=0;j<layers[l+1].length;j++){
+          const [x2,y2]=layers[l+1][j];
+          const w=weights[l][wi++];
+          if(baseLines[bi]){
+            baseLines[bi].setAttribute("stroke-width",(0.4+1.9*w).toFixed(2));
+            baseLines[bi].setAttribute("stroke-opacity",(0.10+0.36*w).toFixed(2));
+          }
+          bi++;
+          const col=w>=.8?"#e8b04b":"#f6dca8";
+          const ln=document.createElementNS(ns,"line");
+          ln.setAttribute("x1",x1);ln.setAttribute("y1",y1);
+          ln.setAttribute("x2",x2);ln.setAttribute("y2",y2);
+          ln.setAttribute("stroke",col);
+          ln.setAttribute("stroke-width",(0.5+3.0*w).toFixed(2));
+          ln.setAttribute("stroke-opacity","0");
+          pulseG.appendChild(ln);
+          const dot=document.createElementNS(ns,"circle");
+          dot.setAttribute("fill",col);
+          dot.setAttribute("opacity","0");
+          pulseG.appendChild(dot);
+          edges.push({l,i,j,x1,y1,x2,y2,w,ln,dot});
+        }
+      }
+    }
+    const nodes=[...document.querySelectorAll("#nnNodes circle")].map(c=>({
+      c,l:+c.dataset.l,r:+c.getAttribute("r")
+    }));
+    const layerIdx=[0,0,0,0];
+    nodes.forEach(n=>{n.idx=layerIdx[n.l]++;});
+    const cycle=2800;
+    const stepNN=now=>{
+      const pass=Math.floor(now/cycle)%passActs.length;
+      const acts=passActs[pass];
+      const ph=(now%cycle)/cycle;
+      for(const e of edges){
+        const p=(ph-e.l*0.29)/0.34;
+        if(p>0&&p<1){
+          const sig=e.w*acts[e.l][e.i];
+          const t=p*p*(3-2*p);
+          const env=Math.sin(p*Math.PI);
+          e.dot.setAttribute("cx",(e.x1+(e.x2-e.x1)*t).toFixed(1));
+          e.dot.setAttribute("cy",(e.y1+(e.y2-e.y1)*t).toFixed(1));
+          e.dot.setAttribute("r",(0.85+2.65*sig).toFixed(2));
+          e.dot.setAttribute("opacity",(env*(0.28+0.72*sig)).toFixed(2));
+          e.ln.setAttribute("stroke-width",(0.45+3.1*sig).toFixed(2));
+          e.ln.setAttribute("stroke-opacity",(env*(0.12+0.68*sig)).toFixed(2));
+        }else{
+          e.dot.setAttribute("opacity","0");
+          e.ln.setAttribute("stroke-opacity","0");
+        }
+      }
+      for(const n of nodes){
+        const peak=n.l*0.29+0.04;
+        const d=Math.min(Math.abs(ph-peak),1-Math.abs(ph-peak));
+        const boost=d<0.12?Math.cos((d/0.12)*Math.PI*0.5):0;
+        const a=acts[n.l][n.idx];
+        n.c.setAttribute("r",(n.r*(1+0.38*a*boost)).toFixed(2));
+      }
+      requestAnimationFrame(stepNN);
+    };
+    requestAnimationFrame(stepNN);
+  }
+}
+
+const pubItems=[...document.querySelectorAll("#pubList > li")];
+const pubCount=document.getElementById("pubCount");
+const ftrBtns=[...document.querySelectorAll(".ftr button")];
+const labels={all:"selected",med:"medicine & biosignals",drug:"drug discovery",meth:"methods"};
+const filterPubs=f=>{
+  let shown=0;
+  pubItems.forEach(li=>{
+    const tags=(li.dataset.tags||"").split(/\s+/);
+    const match=f==="all"||tags.includes(f);
+    li.hidden=!match;
+    if(match)shown++;
+  });
+  pubCount.textContent=f==="all"
+    ?`Showing all ${shown} selected publications`
+    :`Showing ${shown} of ${pubItems.length} (${labels[f]})`;
+};
+ftrBtns.forEach(b=>b.addEventListener("click",()=>{
+  ftrBtns.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  filterPubs(b.dataset.f);
+}));
+
+if("IntersectionObserver" in window){
+  const navLinks=[...document.querySelectorAll("nav .scroll a")];
+  const byId=new Map(navLinks.map(a=>[a.getAttribute("href").slice(1),a]));
+  const setActive=id=>{
+    navLinks.forEach(a=>a.removeAttribute("aria-current"));
+    const active=byId.get(id);
+    if(active)active.setAttribute("aria-current","true");
+  };
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting)setActive(e.target.id);});
+  },{rootMargin:"-25% 0px -65% 0px"});
+  byId.forEach((_,id)=>{const sec=document.getElementById(id);if(sec)io.observe(sec);});
+  addEventListener("scroll",()=>{
+    if(innerHeight+scrollY>=document.documentElement.scrollHeight-24)setActive("contact");
+  },{passive:true});
+}
+}
+</script>
+</body>
+</html>
